@@ -1,6 +1,6 @@
 module github.com/alexhokl/markdown-to-pdf
 
-go 1.25.3
+go 1.27.5
 
 require (
 	github.com/alexhokl/helper v0.0.89
