@@ -218,7 +218,7 @@ func fileExists(path string) bool {
 // isTrueTypeFont checks if a font file is TrueType-based (not CFF/PostScript)
 // fpdf only supports TrueType outlines, not CFF-based OpenType fonts
 func isTrueTypeFont(path string) bool {
-	f, err := os.Open(path)
+	f, err := os.Open(filepath.Clean(path))
 	if err != nil {
 		return false
 	}
