@@ -192,7 +192,9 @@ func findFontCaseInsensitive(baseDir, pattern string) string {
 	patternLower := strings.ToLower(pattern)
 
 	var result string
-	filepath.Walk(baseDir, func(path string, info os.FileInfo, err error) error {
+	// The callback skips unreadable entries and never returns an error, so
+	// Walk cannot fail.
+	_ = filepath.Walk(baseDir, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return nil // Skip errors
 		}
