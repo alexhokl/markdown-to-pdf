@@ -303,11 +303,7 @@ func TestDecodeHTMLEntities(t *testing.T) {
 // TestFullPDFGenerationWithNestedLists tests end-to-end PDF generation with nested lists
 func TestFullPDFGenerationWithNestedLists(t *testing.T) {
 	// Create a temporary directory for test files
-	tmpDir, err := os.MkdirTemp("", "markdown-to-pdf-test")
-	if err != nil {
-		t.Fatalf("Failed to create temp dir: %v", err)
-	}
-	defer os.RemoveAll(tmpDir)
+	tmpDir := t.TempDir()
 
 	// Create test markdown file
 	mdContent := `# Test Document
@@ -748,11 +744,7 @@ func TestFullPDFGenerationWithComplexNestedLists(t *testing.T) {
 	renderer.renderHTML(html)
 
 	// Create temp file to verify PDF can be saved
-	tmpDir, err := os.MkdirTemp("", "nested-list-test")
-	if err != nil {
-		t.Fatalf("Failed to create temp dir: %v", err)
-	}
-	defer os.RemoveAll(tmpDir)
+	tmpDir := t.TempDir()
 
 	pdfFile := filepath.Join(tmpDir, "nested.pdf")
 	if err := renderer.save(pdfFile); err != nil {
@@ -1288,11 +1280,7 @@ func TestRenderBlockquoteWithCJKContent(t *testing.T) {
 // TestFullPDFGenerationWithCJKList tests end-to-end PDF generation with CJK list content
 func TestFullPDFGenerationWithCJKList(t *testing.T) {
 	// Create a temporary directory for test files
-	tmpDir, err := os.MkdirTemp("", "cjk-list-test")
-	if err != nil {
-		t.Fatalf("Failed to create temp dir: %v", err)
-	}
-	defer os.RemoveAll(tmpDir)
+	tmpDir := t.TempDir()
 
 	// The exact markdown from the bug report
 	mdContent := `- 1997年にチェンマ大橋ができました。昔は香港島からランタオ島まで1時間以上かかりましたが、今は30分ぐらいで行けるようになりました。チェンマ大橋が通れるようになって、とても便利になりました。
