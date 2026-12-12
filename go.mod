@@ -6,7 +6,7 @@ require (
 	github.com/alexhokl/helper v0.0.89
 	github.com/go-pdf/fpdf v0.9.0
 	github.com/spf13/cobra v1.9.1
-	github.com/yuin/goldmark v1.7.10
+	github.com/yuin/goldmark v1.8.7
 )
 
 require (
