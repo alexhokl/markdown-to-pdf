@@ -3,7 +3,7 @@ module github.com/alexhokl/markdown-to-pdf
 go 1.27.5
 
 require (
-	github.com/alexhokl/helper v0.0.89
+	github.com/alexhokl/helper v0.0.102
 	github.com/go-pdf/fpdf v0.9.0
 	github.com/spf13/cobra v1.9.1
 	github.com/yuin/goldmark v1.8.7
@@ -17,7 +17,7 @@ require (
 	github.com/pelletier/go-toml/v2 v2.2.3 // indirect
 	github.com/sagikazarmark/locafero v0.7.0 // indirect
 	github.com/sourcegraph/conc v0.3.0 // indirect
-	github.com/spf13/afero v1.12.0 // indirect
+	github.com/spf13/afero v1.15.0 // indirect
 	github.com/spf13/cast v1.7.1 // indirect
 	github.com/spf13/pflag v1.0.6 // indirect
 	github.com/spf13/viper v1.20.1 // indirect
