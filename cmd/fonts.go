@@ -225,7 +225,7 @@ func isTrueTypeFont(path string) bool {
 	if err != nil {
 		return false
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 
 	// Read the first 4 bytes to check the signature
 	header := make([]byte, 4)

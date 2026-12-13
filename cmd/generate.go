@@ -153,11 +153,6 @@ type pdfRenderer struct {
 	monoFont      string // monospace font family name
 	hasBoldFont   bool   // whether bold variant is available
 	hasItalicFont bool   // whether italic variant is available
-	inCodeBlock   bool
-	inBlockquote  bool
-	inList        bool
-	listItemNum   int
-	isOrderedList bool
 }
 
 // newPDFRenderer creates a new PDF renderer with A4 page size
@@ -329,7 +324,6 @@ type htmlElement struct {
 	tag        string
 	content    string
 	attributes map[string]string
-	children   []htmlElement
 }
 
 // parseHTMLElements parses HTML string into structured elements
