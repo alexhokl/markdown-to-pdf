@@ -225,7 +225,10 @@ func TestIsTrueTypeFont(t *testing.T) {
 		{"truetype true", []byte("true...."), true},
 		{"opentype CFF", []byte("OTTO...."), false},
 		{"collection", []byte("ttcf...."), false},
+		{"truetype exact 4 bytes", []byte{0x00, 0x01, 0x00, 0x00}, true},
 		{"too short", []byte("tr"), false},
+		{"short 0x0001", []byte{0x00, 0x01}, false},
+		{"three bytes", []byte{0x00, 0x01, 0x00}, false},
 		{"empty", []byte{}, false},
 	}
 

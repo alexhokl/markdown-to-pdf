@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"io"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -228,7 +229,7 @@ func isTrueTypeFont(path string) bool {
 
 	// Read the first 4 bytes to check the signature
 	header := make([]byte, 4)
-	if _, err := f.Read(header); err != nil {
+	if _, err := io.ReadFull(f, header); err != nil {
 		return false
 	}
 
