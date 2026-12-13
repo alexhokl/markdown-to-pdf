@@ -1317,3 +1317,26 @@ func TestFullPDFGenerationWithCJKList(t *testing.T) {
 		t.Error("PDF file is empty")
 	}
 }
+
+// TestMarkdownCodeBlockParsedAsPre tests that a fenced code block reaches the renderer as a pre element
+func TestMarkdownCodeBlockParsedAsPre(t *testing.T) {
+	markdown := "Intro paragraph.\n\n```go\nfmt.Println(\"hi\")\n```\n\nOutro paragraph.\n"
+
+	htmlStr, err := convertMarkdownToHTML([]byte(markdown))
+	if err != nil {
+		t.Fatalf("convertMarkdownToHTML failed: %v", err)
+	}
+
+	elements := parseHTMLElements(htmlStr)
+	var tags []string
+	for _, elem := range elements {
+		tags = append(tags, elem.tag)
+	}
+	expected := []string{"p", "pre", "p"}
+	if strings.Join(tags, ",") != strings.Join(expected, ",") {
+		t.Fatalf("Expected tags %v, got %v (html: %q)", expected, tags, htmlStr)
+	}
+	if !strings.Contains(elements[1].content, "fmt.Println") {
+		t.Errorf("Expected pre content to contain the code, got %q", elements[1].content)
+	}
+}

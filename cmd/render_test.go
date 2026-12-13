@@ -628,3 +628,56 @@ func TestExecute(t *testing.T) {
 
 	Execute()
 }
+
+// TestParseHTMLElementsCodeBlock tests that <pre> is parsed as a code block, not as <p>
+func TestParseHTMLElementsCodeBlock(t *testing.T) {
+	tests := []struct {
+		name     string
+		input    string
+		tags     []string
+		contents []string
+	}{
+		{
+			name:     "code block with language",
+			input:    "<pre><code class=\"language-go\">x := 1\n</code></pre>",
+			tags:     []string{"pre"},
+			contents: []string{"x := 1\n"},
+		},
+		{
+			name:     "code block between paragraphs",
+			input:    "<p>before</p>\n<pre><code>code</code></pre>\n<p>after</p>",
+			tags:     []string{"p", "pre", "p"},
+			contents: []string{"before", "code", "after"},
+		},
+		{
+			name:     "paragraph with attribute",
+			input:    `<p class="x">text</p>`,
+			tags:     []string{"p"},
+			contents: []string{"text"},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			elements := parseHTMLElements(tt.input)
+			if len(elements) != len(tt.tags) {
+				t.Fatalf("Expected %d elements, got %d: %+v", len(tt.tags), len(elements), elements)
+			}
+			for i := range tt.tags {
+				if elements[i].tag != tt.tags[i] {
+					t.Errorf("Element %d: expected tag %q, got %q", i, tt.tags[i], elements[i].tag)
+				}
+				if elements[i].content != tt.contents[i] {
+					t.Errorf("Element %d: expected content %q, got %q", i, tt.contents[i], elements[i].content)
+				}
+			}
+		})
+	}
+
+	t.Run("attribute is kept", func(t *testing.T) {
+		elements := parseHTMLElements(`<p class="x">text</p>`)
+		if len(elements) != 1 || elements[0].attributes["class"] != "x" {
+			t.Errorf("Expected class attribute 'x', got %+v", elements)
+		}
+	})
+}

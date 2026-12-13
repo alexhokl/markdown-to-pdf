@@ -344,7 +344,7 @@ func parseHTMLElements(htmlStr string) []htmlElement {
 	selfClosingPattern := regexp.MustCompile(`<(hr|br)\s*/?>`)
 
 	// Pattern for opening tags
-	openTagPattern := regexp.MustCompile(`<(h[1-6]|p|pre|blockquote|ul|ol|table)([^>]*)>`)
+	openTagPattern := regexp.MustCompile(`<(h[1-6]|p|pre|blockquote|ul|ol|table)(\s[^>]*)?>`)
 
 	pos := 0
 	for pos < len(htmlStr) {
